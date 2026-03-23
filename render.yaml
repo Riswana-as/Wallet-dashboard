@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: walletos-dashboard-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: SQLITE_DB_PATH
+        value: /var/data/walletos.db
+      - key: AUTO_SEED
+        value: true

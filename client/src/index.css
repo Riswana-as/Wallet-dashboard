@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-start: #020617;
+    --bg-mid: #0f172a;
+    --bg-end: #111827;
+  }
+
+  html {
+    @apply scroll-smooth bg-slate-950;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-950 text-white antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(52, 211, 153, 0.14), transparent 26%),
+      radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 24%),
+      linear-gradient(180deg, var(--bg-start), var(--bg-mid) 48%, var(--bg-end));
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  select.wallet-select,
+  select.wallet-select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500;
+  }
+
+  .input-field:focus {
+    @apply border-emerald-300/35 ring-2 ring-emerald-300/10;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.28em] text-slate-400;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.25s ease-out forwards;
+}
+
+@keyframes modal-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-panel {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop-enter {
+  animation: modal-backdrop 0.2s ease-out forwards;
+}
+
+.modal-panel-enter {
+  animation: modal-panel 0.24s ease-out forwards;
+}
